@@ -1,7 +1,7 @@
 /*
  * Brand chat loader for the client workshop container.
  *
- * A page opts into the Brand Concierge chat widget purely through metadata —
+ * A page opts into the Brand Chat widget purely through metadata —
  * no per-client code required. Set `concierge-site` (the brand's site_key) and
  * the widget boots itself in the lazy phase, loaded live from its GitHub Pages
  * deployment so every client always gets the latest widget.
@@ -16,12 +16,12 @@
  */
 import { getMetadata } from './ak.js';
 
-// Defaults point at the shared Brand Concierge project. The anon key is a
+// Defaults point at the shared Brand Chat project. The anon key is a
 // public client key (safe to ship); a page can override via `concierge-key`.
 const DEFAULTS = {
   url: 'https://cyjquwhkmzyedkwuaffc.supabase.co',
   key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN5anF1d2hrbXp5ZWRrd3VhZmZjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUwNjY4MjcsImV4cCI6MjA5MDY0MjgyN30.GkMBLXBZr9u34m4uI6ZR-2ZniLZD3RkjropjQw058k4',
-  widget: 'https://bwb1066.github.io/brand-concierge/widget/brand-concierge.js',
+  widget: 'https://bwb1066.github.io/brand-chat/widget/brand-chat.js',
 };
 
 export default async function loadBrandChat() {
@@ -38,7 +38,7 @@ export default async function loadBrandChat() {
     showTrigger: getMetadata('concierge-trigger') !== 'false',
     triggerStyle: getMetadata('concierge-trigger-style') || 'bubble',
     triggerLabel: getMetadata('concierge-trigger-label') || '',
-    // The widget normally derives its base (for loading brand-concierge.css)
+    // The widget normally derives its base (for loading brand-chat.css)
     // from its own <script src> tag — but we load it via dynamic import(), so
     // no such tag exists and it would fetch the CSS relative to the page (404).
     // Pass the base explicitly so the widget's stylesheet resolves correctly.

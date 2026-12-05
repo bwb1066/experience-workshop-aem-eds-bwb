@@ -18,7 +18,7 @@ The authorkit runtime (`scripts/ak.js`) has a built-in **template** system:
   - load `templates/ptc/ptc.css`, and
   - add the class `ptc-template` to `<body>`.
 - `scripts/lazy.js` additionally imports `templates/ptc/ptc.js` if it exists
-  (optional per-client JS), and boots the Brand Concierge chat when a page sets
+  (optional per-client JS), and boots the Brand Chat when a page sets
   `concierge-site` (see `scripts/brand-chat.js`).
 
 Because every client rule is written under `body.<client>-template`, clients
@@ -46,7 +46,7 @@ can never style each other. Name the **template the same as the content folder**
    | key | value | effect |
    |-----|-------|--------|
    | `template` | `ptc` | loads `templates/ptc/*`, adds `body.ptc-template` |
-   | `concierge-site` | `ptc` | enables Brand Concierge chat (bubble) |
+   | `concierge-site` | `ptc` | enables Brand Chat (bubble) |
    | `header` | `off` | *(optional)* removes the shared nav for a bespoke hero |
    | `concierge-trigger` | `false` | *(optional)* hide the chat bubble |
 
